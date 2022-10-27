@@ -9,5 +9,5 @@ A "do it together" Whistle Stop tour of bash.
 
 A pipeline exercise, showing a few common utilities working together to solve a text-processing problem
 
-* [The "Gutenberg" pipline example ](Gutenberg%20Pipeline)
+* [The "Gutenberg" pipeline example ](Gutenberg%20Pipeline)
 
