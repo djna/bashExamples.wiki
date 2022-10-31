@@ -35,7 +35,7 @@ Shebang, chmod 755 (VS Studio seems to detect automatically)
 
     search=${1}
 
-    grep $search *.txt
+    grep ${search} *.txt
 
 ```
 
@@ -46,7 +46,7 @@ Can use above version to show glob expansion and empty string
 
     search=${1:-Alice}
 
-    grep "$search" *.txt
+    grep "${search}" *.txt
 
 ```
 
