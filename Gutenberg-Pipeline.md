@@ -3,30 +3,21 @@ This is an exercise composing a processing pipelines from command line utilities
 
 # Setup
 
-Clone the project and checkout branch **Gutenberg**
+Download this zip file and extract to your chosen working directory.
 
-You will see this directory structure
+[bashExamples-Gutenberg.zip](https://github.com/djna/bashExamples/files/9902466/bashExamples-Gutenberg.zip)
 
-```
-├── animals
-├── stopwords
-└── texts
-    ├── Carroll
-    │   ├── Glass.txt
-    │   └── Wonder.txt
-    └── McGowan
-        └── Violists.txt
+Open the extracted bashExamples-Gutenberg directory in VS-Code. You should see 4 files
 
 ```
 
-* texts is a directory tree containing the texts of some books from project Gutenberg
+* Glass.txt, Wonder.txt and Violists.txt - these are the texts of some books from project Gutenberg
 * stopwords is a list of common words found in many texts, one word per line
-* animals is a list of animals, one word per line
 
 The texts were obtained by using curl commands of this form
 
 ```
-curl -sL "https://www.gutenberg.org/files/11/11-0.txt"
+    curl -sL "https://www.gutenberg.org/files/11/11-0.txt"
 ```
 
 # Task
@@ -46,10 +37,12 @@ Extend the script to treat that argument as a filename, displaying information a
 You could exploit this construct
 
 ```
-    filename=${1:?specify a filename}
+    filename=${1:-Wonder.txt}
 ```
 
-to check that an argument is provided.
+so that your script has a default file to work with. 
+What information about the file can you obtain using **ls** and **wc**?
+
 
 ## Step 2 - Investigate Commands
 
