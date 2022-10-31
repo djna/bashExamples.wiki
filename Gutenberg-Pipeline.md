@@ -60,7 +60,7 @@ Some may already be obvious to you, otherwise read the man page for the command 
 * tr '[:upper:]' '[:lower:]'
 * sort -nr
 * uniq -c
-* grep -oE "[[a-z]\']{2,}"
+* grep -oE "[a-z']{2,}"
 * grep -Fvwf stopwords
 
 ## Step 3 - Compose the Pipeline
