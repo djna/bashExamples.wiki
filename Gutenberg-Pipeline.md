@@ -13,6 +13,7 @@ Open the extracted bashExamples-Gutenberg directory in VS-Code. You should see 4
 
 * Glass.txt, Wonder.txt and Violists.txt - these are the texts of some books from project Gutenberg
 * stopwords is a list of common words found in many texts, one word per line
+```
 
 The texts were obtained by using curl commands of this form
 
