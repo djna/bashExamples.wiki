@@ -7,7 +7,11 @@ Download this zip file and extract to your chosen working directory.
 
 [bashExamples-Gutenberg.zip](https://github.com/djna/bashExamples/files/9902466/bashExamples-Gutenberg.zip)
 
-Open the extracted bashExamples-Gutenberg directory in VS-Code. You should see 4 files
+Open the extracted bashExamples-Gutenberg directory in VS-Code. 
+
+<img width="252" alt="image" src="https://user-images.githubusercontent.com/4056027/199051446-7f286ebc-74c2-42f9-ae66-3e6e046f8268.png">
+
+You should see 4 files
 
 ```
 
