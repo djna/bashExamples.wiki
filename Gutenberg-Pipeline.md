@@ -68,7 +68,7 @@ Some may already be obvious to you, otherwise read the man page for the command 
 Extend your script to process the specified file through a pipeline composed of the above commands to produce a word usage count of this kind:
 
 ```
-processing texts/Carroll/Wonder.txt
+processing Wonder.txt
  403 alice
   98 gutenberg
   88 project
