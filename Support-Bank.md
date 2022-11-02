@@ -140,24 +140,69 @@ You can now pipe that list to the command **paste** which, with the correct argu
 
 ## Evaluate the expression using awk
 
-Assemble a complete snippet to compute the total of credits for a specified person.
+You've now got all the pieces, so you should be able to assemble something to compute the total of credits for a specified person.
 
 Repeat this to also compute the sum of the debits. We recommend doing this separately even though in principle we could
 intermingle credits and debits it gets a little tricky in some edge cases; it is simplest to perform only additions of positive numbers.
 
 Finally write another awk-able expression to compute the balance.
 
+You should notice that most of what you developed so far has been in the form of pipelines, 
+there are no loops, or conditionals (no ifs) and indeed very few variables! Bash is a complete programming
+and in the next couple of steps you can exploit some of these capabilities.
+
 ## Iterate for all People
 
-Use a loop in the following style to repeat the above calculation for each person in turn
+In this first example, you can see a while loop, delimited with **do** and **done**.
+You can extend the code you have written so far in the following style to repeat your balance calculation for each person in turn
 
 ```
    ./getPeople | while read name  
    do 
-        ... script using $name ...
+        ... script to compute balance for $name ...
    done
+
+``` 
+
+# The command line application
+
+We can go a step further and build out command-line application.
+Here's a skeleton of a possible implementation. 
+Note that it uses **while**, **break**, **read**, **case** and **if**. You may need to study each of these constructs.
+
+```
+function prompt(){
+    echo "Quit, or List All, or List account: "
+}
+
+prompt
+
+# read from command line, first word goes into command, any remainder into arguments
+while read command arguments
+do
+    
+    case "$command" in
+        "List")
+            if [[ "$arguments" == "All" ]]; then
+                # call a script to list all users and their balances
+            else
+                # call script to display info for one person with "$arguments", which specifies the person
+            fi
+        ;;
+        "Quit")
+            # exit the while loop
+            break
+        ;;
+        *)
+           echo "$command not understood"
+        ;;
+    esac 
+
+    prompt
+done
 
 ```
 
+Adjust the skeleton to call your implementations of the List commands.
 
 
