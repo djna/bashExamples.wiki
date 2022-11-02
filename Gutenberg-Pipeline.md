@@ -5,7 +5,7 @@ This is an exercise composing a processing pipelines from command line utilities
 
 Download this zip file and extract to your chosen working directory.
 
-[bashExamples-Gutenberg.zip](https://github.com/djna/bashExamples/files/9902466/bashExamples-Gutenberg.zip)
+[bashExamples-Gutenberg.zip](https://github.com/djna/bashExamples/files/9916719/bashExamples-Gutenberg.zip)
 
 Open the extracted bashExamples-Gutenberg directory in VS-Code. 
 
