@@ -72,13 +72,12 @@ Our challenge then is so create such strings. Break this problem down into the f
 * Find credit transactions for a chosen person
 * Extract the amount field 
 * Build an addition expression suitable for passing to awk, this style: "4.5 + 1.9 + 19.4"
-* Handle the special where a person has no transactions creating a string such as "0"
 * Use awk to evaluate the expression
 * Repeat the for debit transactions for a person
 * Compute the balance for the person
+* Handle the special where a person has no transactions, creating a string such as "0"
 
-
-## Understand join
+## Preparation - Understand join
 
 If we were using a database we might use a SQL JOIN to combine people and transactions.  
 bash provides a text-based **join** with similar capabilities.
@@ -105,4 +104,60 @@ While this would work, it's quite a lot of effort. Fortunately bash has a short 
 this is much more convenient. 
 Note that some special temporary files are being created by this approach, but we rarely notice that's happening.
 
-Write a scr
+## Matching Transactions and People
+
+We want to get a lists of amounts for each person's credits and debits. 
+As a first step, use join to match up the list of people obtained earlier with their credit transactions.
+You will need to sort the transactions.
+
+Next, rather than do this for every person, do it for a chosen person, and use join options to select only the amount field
+
+```
+    chosen="Dave"
+    join ...some arguments... <(echo $chosen) <( ... sorted transactions ... )
+```
+
+The result should be a simple list, this is the one I see for "Rob S"
+
+```
+7.8
+3
+1.07
+2.67
+8.86
+3.61
+11.47
+1.95
+```
+
+## Convert List to Arithmetic Expression
+
+You can now pipe that list to the command **paste** which, with the correct arguments will produce a expression like this
+
+```
+7.8+3+1.07+2.67+8.86+3.61+11.47+1.95
+```
+
+## Evaluate the expression using awk
+
+Assemble a complete snippet to compute the total of credits for a specified person.
+
+Repeat this to also compute the sum of the debits. We recommend doing this separately even though in principle we could
+intermingle credits and debits it gets a little tricky in some edge cases; it is simplest to perform only additions of positive numbers.
+
+Finally write another awk-able expression to compute the balance.
+
+## Iterate for all People
+
+Use a loop in the following style to repeat the above calculation for each person in turn
+
+```
+   ./getPeople | while read name  
+   do 
+        ... script using $name ...
+   done
+
+```
+
+
+
