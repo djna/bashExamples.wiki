@@ -49,14 +49,60 @@ You may find this StackOverflow question helpful if you want to know more:[Compo
 
 However, our transaction amounts are floating point numbers so we will need to use a different
 technique. 
+**awk** is a powerful tool for text and numeric processing, it includes regular expression string matching.
+Its name derives from the initials of its authors, the K being Kernigan one of the originators of the C language.
+**awk**would be sufficient to build all of the Support Bank functionality, however that's not the subject of this exercise, 
+we are focussing on building pipelines of simple commands.
 
+You can use a tiny subset of **awk** capabilities to perform some floating point arithmetic.
+
+Try this:
 
 ```
-myExpression="4.5 * 10 + 0.3"
-awk "BEGIN { print $( echo "$myExpression" ) }"
+    myExpression="4.5 * 10 + 0.3"
+    awk "BEGIN { print $( echo "$myExpression" ) }"
 ```
 
+Bonus question: predict what happens if you omit the double quotes in either line.
+
+For our purposes, if we can create a string containing a calculation we want to perform, then the awk example above will execute it.
+
+Our challenge then is so create such strings. Break this problem down into the following steps:
+
+* Find credit transactions for a chosen person
+* Extract the amount field 
+* Build an addition expression suitable for passing to awk, this style: "4.5 + 1.9 + 19.4"
+* Handle the special where a person has no transactions creating a string such as "0"
+* Use awk to evaluate the expression
+* Repeat the for debit transactions for a person
+* Compute the balance for the person
 
 
+## Understand join
 
+If we were using a database we might use a SQL JOIN to combine people and transactions.  
+bash provides a text-based **join** with similar capabilities.
 
+Study **join**, here is one reference: [join tutorial](https://shapeshed.com/unix-join/)
+ 
+Note that some utilities such as **join** and **diff** expect to process files rather than simply work on
+a pipeline stream. So, if the data we want to join is coming from two streams then we might think of
+saving the data to separate files and then joining them, not forgetting to remove the files when we've finished.
+
+```
+    myPipeOne > fileOne
+    myPipeTwo > fileTwo
+    join fileOne fileTwo
+    rm fileOne fileTwo
+```
+
+While this would work, it's quite a lot of effort. Fortunately bash has a short cut
+
+```
+   join <(myPipeOne) <(myPipeTwo)
+```
+
+this is much more convenient. 
+Note that some special temporary files are being created by this approach, but we rarely notice that's happening.
+
+Write a scr
