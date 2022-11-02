@@ -1,5 +1,5 @@
 
-Study material for the bash shell. We have
+# Study material for the bash shell
 
 A pipeline exercise, showing a few common utilities working together to solve a text-processing problem
 
