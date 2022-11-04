@@ -9,4 +9,10 @@ An exploration of data processing capabilities based on the Support Bank Exercis
 
 * [Support Bank](Support%20Bank)
 
+A file manipulation exercise
+
+* [File Monitor](File%20Monitor)
+
+
+
 
