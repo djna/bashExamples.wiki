@@ -67,7 +67,8 @@ Bonus question: predict what happens if you omit the double quotes in either lin
 
 For our purposes, if we can create a string containing a calculation we want to perform, then the awk example above will execute it.
 
-Our challenge then is so create such strings. Break this problem down into the following steps:
+Our challenge then is so create such strings. Break this problem down into the following steps 
+(there is more detail in the sections below):
 
 * Find credit transactions for a chosen person
 * Extract the amount field 
