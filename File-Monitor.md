@@ -35,7 +35,7 @@ Observe the directory structure
 ```
 
 The script resetMonitor will expand the above to create a sample set of input data and you will
-be writing scripts to create this structure, described in more detail below.
+be writing scripts to transform the input data to the structure, described in more detail below.
 
 ```
 ├── data
