@@ -7,7 +7,7 @@ Our Scenario is that organisation has a number of branches, and these branches i
 
 `Swindon, 190`
 
-The records are delivered to a designated directory as files named in the pattern <Location>.<Instance>.log, for example
+The records are delivered to a designated directory as files named in the pattern Location.Instance.log, for example
 
 ```
 Swindon.13.log
